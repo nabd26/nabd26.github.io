@@ -2,103 +2,537 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>نبض · NABD</title>
-<meta name="description" content="نبض: رادار ذكي يقيس تنفّس كل شخص ونبض قلبه من بعيد، عبر الأبواب والحواجز. NABD: a smart radar that reads each person's breathing and heart rate through barriers.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%232F8F7B'/%3E%3Cpath d='M3 12h4l2.5-6 4 12 3-9 2 3H21' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<meta name="description" content="نبض يعرف مين يتنفّس: عن بُعد بلا لمس، وخلف الباب المسكّر قبل ما تفتحه. برنامج يحوّل رادارًا صغيرًا إلى حسّاس يقرأ التنفّس ونبض القلب، بلا لمس وبلا كاميرا.">
+<meta name="theme-color" content="#030E15">
+<meta property="og:title" content="نبض · NABD — يعرف مين يتنفّس، عن بُعد وخلف الباب">
+<meta property="og:description" content="رادار يقرأ التنفّس ونبض القلب عن بُعد، ويقرأ التنفّس حتى خلف الباب. شاهد الفكرة في 40 ثانية، وجرّبه على تسجيلات حقيقية.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://nabd26.github.io/">
+<meta property="og:image" content="https://nabd26.github.io/assets/og.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23062A33'/%3E%3Cpath d='M3 12h4l2.5-6 4 12 3-9 2 3H21' fill='none' stroke='%2335E8D6' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#061B19;--card:#0F3632;--line:rgba(127,227,201,.16);--teal:#42D3B3;--amber:#F2C14E;--text:#ECF7F3;--muted:#9FBFB6}
-*{box-sizing:border-box;margin:0;padding:0}
-html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
-body{font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased;
-  min-height:100vh;min-height:100svh;background:var(--bg) radial-gradient(120% 70% at 70% 0%,#124A44 0%,var(--bg) 62%) no-repeat}
-body:not(.en) .en, body.en .ar{display:none!important}
-.wrap{width:min(560px,100% - 32px);margin-inline:auto}
-.bar{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
-.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.04em}
-.brand i{width:34px;height:34px;border-radius:10px;background:#2F8F7B;display:grid;place-items:center}
-.lang{font:inherit;font-weight:600;font-size:14px;color:var(--text);background:transparent;border:1px solid var(--line);
-  border-radius:999px;padding:6px 16px;cursor:pointer}
-.lang:hover{border-color:var(--teal)}
-.kicker{display:inline-block;font-size:13px;font-weight:600;letter-spacing:.08em;color:var(--teal);border:1px solid var(--line);
-  border-radius:999px;padding:4px 14px;margin-top:18px}
-h1{font-size:clamp(60px,17vw,96px);line-height:1;font-weight:700;margin-top:14px}
-h1 small{display:block;font-size:.22em;letter-spacing:.32em;color:var(--teal);margin-top:10px;font-weight:600}
-.ecg{display:block;width:150px;height:34px;margin:14px 0 6px}
-.ecg path{stroke-dasharray:300;stroke-dashoffset:300;animation:ecg 3.2s linear infinite}
-@keyframes ecg{to{stroke-dashoffset:0}}
-.sub{color:var(--muted);font-size:17px;max-width:30em}
-.boxes{display:grid;gap:14px;margin:28px 0 30px}
-.box{display:grid;grid-template-columns:52px 1fr 20px;gap:16px;align-items:center;text-decoration:none;color:inherit;
-  background:linear-gradient(180deg,var(--card),#0B2B28);border:1px solid var(--line);border-radius:20px;padding:18px;
-  transition:border-color .2s,transform .2s}
-.box:hover,.box:focus-visible{border-color:var(--teal);transform:translateY(-2px);outline:none}
-.box.first{border-color:rgba(66,211,179,.55)}
-.ic{width:52px;height:52px;border-radius:14px;background:rgba(66,211,179,.12);display:grid;place-items:center}
-.ic svg{width:28px;height:28px}
-.box b{display:block;font-size:20px;line-height:1.3}
-.box span.d{display:block;color:var(--muted);font-size:15px;margin-top:2px}
-.go{color:var(--muted)}
-body:not(.en) .go{transform:scaleX(-1)}
-.vid{margin:26px 0 0}.vid video{display:block;width:100%;aspect-ratio:16/9;border-radius:18px;border:1px solid var(--line);background:#000}.vid figcaption{color:var(--muted);font-size:14px;margin-top:8px;text-align:center}
-footer{color:var(--muted);font-size:14px;text-align:center;padding:10px 0 34px}
-@media (prefers-reduced-motion:reduce){.ecg path{animation:none;stroke-dashoffset:0}.box{transition:none}}
-</style>
+<link rel="stylesheet" href="assets/nabd.css">
+<script>
+/* اللغة قبل الرسم (بلا وميض) */
+(function(){var d=document.documentElement;d.classList.add("js");try{var q=new URLSearchParams(location.search).get("lang"),s=localStorage.getItem("nabd-lang");var l=(q==="en"||q==="ar")?q:s;if(l==="en"){d.classList.add("en");d.lang="en";d.dir="ltr";}}catch(e){}})();
+</script>
 </head>
 <body>
-<div class="wrap">
-  <div class="bar">
-    <div class="brand"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h4l2.5-6 4 12 3-9 2 3H22"/></svg></i>
-      <span class="ar">نبض · NABD</span><span class="en">NABD · نبض</span></div>
-    <button class="lang" id="lang" type="button"><span class="ar">English</span><span class="en">عربي</span></button>
+<div class="prog" id="prog"></div>
+
+<header class="top" id="top">
+  <div class="wrap top-in">
+    <a class="brand" href="#hero" aria-label="نبض NABD">
+      <span class="lg"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h4l2.5-6 4 12 3-9 2 3H22"/></svg></span>
+      <b><span class="ar">نبض</span><span class="en">NABD</span></b><small><span class="ar">NABD</span><span class="en">نبض</span></small>
+    </a>
+    <nav class="nav" aria-label="الأقسام">
+      <a href="#try" data-sec="try"><span class="ar">جرّبه</span><span class="en">Try it</span></a>
+      <a href="#proof" data-sec="proof"><span class="ar">النتائج</span><span class="en">Results</span></a>
+      <a href="#market" data-sec="market"><span class="ar">السوق</span><span class="en">Market</span></a>
+      <a href="#plan" data-sec="plan"><span class="ar">الجدوى</span><span class="en">Plan</span></a>
+    </nav>
+    <div class="top-act">
+      <button class="lang" id="lang" type="button"><span class="ar">EN</span><span class="en">عربي</span></button>
+      <a class="btn sm" href="#contact"><span class="ar">تواصل</span><span class="en">Contact</span></a>
+    </div>
+  </div>
+</header>
+
+<!-- ========== الواجهة ========== -->
+<section class="hero" id="hero">
+  <canvas id="heroCv" aria-hidden="true"></canvas>
+  <div class="wrap hero-grid">
+    <div class="hero-txt">
+      <p class="kicker"><span class="dot"></span><span class="ar">نبض · رادار يقرأ التنفّس عن بُعد وخلف الأبواب</span><span class="en">NABD · radar that reads breathing at a distance and through doors</span></p>
+      <h1>
+        <span class="ar"><span class="ln" style="--i:0">يعرف مين يتنفّس…</span> <span class="ln" style="--i:1">عن بُعد بلا لمس،</span> <span class="ln" style="--i:2"><em>وخلف الباب قبل ما تفتحه</em></span></span>
+        <span class="en"><span class="ln" style="--i:0">Knows who’s breathing —</span> <span class="ln" style="--i:1">at a distance, without touch,</span> <span class="ln" style="--i:2"><em>and behind a door, before you open it</em></span></span>
+      </h1>
+      <p class="sub"><span class="ar">نبض برنامج يحوّل رادارًا صغيرًا إلى حسّاس: في الغرفة نفسها يقرأ التنفّس ونبض القلب عن بُعد، وخلف الباب يقرأ تنفّس كل شخص ويحدد مكانه. بلا لمس، وبلا كاميرا.</span><span class="en">NABD is software that turns a small radar into a sensor: in the same room it reads breathing and heart rate at a distance; behind a door it reads each person’s breathing and finds where they are. No touch. No camera.</span></p>
+      <div class="cta">
+        <a class="btn" href="assets/nabd-40.mp4" data-video><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l5 3.5-5 3.5z" fill="currentColor"/></svg><span class="ar">الفكرة في 40 ثانية</span><span class="en">The idea in 40 seconds</span></a>
+        <a class="btn ghost" href="#try"><span class="ar">جرّبه بنفسك</span><span class="en">Try it yourself</span></a>
+        <a class="btn ghost" href="#contact"><span class="ar">تواصل معنا</span><span class="en">Get in touch</span></a>
+      </div>
+    </div>
+
+    <div class="hero-stage m0" id="stage">
+      <span class="hud tl"></span><span class="hud tr"></span><span class="hud bl"></span><span class="hud br"></span>
+      <div class="chips" id="chips">
+        <div class="pchip" data-x="-1.34" data-y="1.17" data-h="1.66" data-r0="15.4" data-r1="20.5">
+          <div class="pc-h"><i></i><span class="ar">يتنفّس</span><span class="en">Breathing</span></div>
+          <div class="pc-v"><b><span class="m0">15.4</span><span class="m1">20.5</span></b><small><span class="ar">نفَس/دقيقة</span><span class="en">breaths/min</span></small></div>
+          <svg class="pc-w" viewBox="0 0 120 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 10 Q10 1 20 10 T40 10 T60 10 T80 10 T100 10 T120 10 T140 10 T160 10"/></svg>
+          <div class="pc-hr m0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.2-4.5-9.4-8.8C.9 8.8 3.1 5 6.7 5c2 0 3.6 1.2 5.3 3.1C13.7 6.2 15.3 5 17.3 5c3.6 0 5.8 3.8 4.1 7.2C19.2 16.5 12 21 12 21z"/></svg><span class="ar">ونبض القلب</span><span class="en">+ heart rate</span></div>
+        </div>
+        <div class="pchip" data-x="-0.28" data-y="1.66" data-h="1.78" data-r0="12.8" data-r1="10.7">
+          <div class="pc-h"><i></i><span class="ar">يتنفّس</span><span class="en">Breathing</span></div>
+          <div class="pc-v"><b><span class="m0">12.8</span><span class="m1">10.7</span></b><small><span class="ar">نفَس/دقيقة</span><span class="en">breaths/min</span></small></div>
+          <svg class="pc-w" viewBox="0 0 120 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 10 Q10 1 20 10 T40 10 T60 10 T80 10 T100 10 T120 10 T140 10 T160 10"/></svg>
+          <div class="pc-hr m0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.2-4.5-9.4-8.8C.9 8.8 3.1 5 6.7 5c2 0 3.6 1.2 5.3 3.1C13.7 6.2 15.3 5 17.3 5c3.6 0 5.8 3.8 4.1 7.2C19.2 16.5 12 21 12 21z"/></svg><span class="ar">ونبض القلب</span><span class="en">+ heart rate</span></div>
+        </div>
+        <div class="pchip" data-x="0.67" data-y="0.42" data-h="1.7" data-r0="20.3" data-r1="20.9">
+          <div class="pc-h"><i></i><span class="ar">يتنفّس</span><span class="en">Breathing</span></div>
+          <div class="pc-v"><b><span class="m0">20.3</span><span class="m1">20.9</span></b><small><span class="ar">نفَس/دقيقة</span><span class="en">breaths/min</span></small></div>
+          <svg class="pc-w" viewBox="0 0 120 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 10 Q10 1 20 10 T40 10 T60 10 T80 10 T100 10 T120 10 T140 10 T160 10"/></svg>
+          <div class="pc-hr m0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.2-4.5-9.4-8.8C.9 8.8 3.1 5 6.7 5c2 0 3.6 1.2 5.3 3.1C13.7 6.2 15.3 5 17.3 5c3.6 0 5.8 3.8 4.1 7.2C19.2 16.5 12 21 12 21z"/></svg><span class="ar">ونبض القلب</span><span class="en">+ heart rate</span></div>
+        </div>
+      </div>
+            <div class="stage-foot">
+        <div class="modes" role="tablist" aria-label="عن بُعد أو خلف الباب · At a distance or behind a door">
+          <button class="mode on" type="button" role="tab" aria-selected="true" data-mode="0"><span class="ar">عن بُعد</span><span class="en">At a distance</span><i></i></button>
+          <button class="mode" type="button" role="tab" aria-selected="false" data-mode="1"><span class="ar">خلف الباب</span><span class="en">Behind a door</span><i></i></button>
+        </div>
+        <p class="stage-status" id="stageStatus" aria-live="polite"><i></i><span class="ar">يرسل موجات رادار في الغرفة…</span><span class="en">Sending radar waves into the room…</span></p>
+        <p class="stage-cap"><span class="m0"><span class="ar">رسم توضيحي · أرقام التنفّس من غرفة مفتوحة حقيقية، وكلها ضمن نفَسين من الجهاز الطبي</span><span class="en">Illustration · breathing numbers from a real open room, all within 2 breaths/min of the medical sensor</span></span><span class="m1"><span class="ar">رسم توضيحي · أرقام التنفّس من غرفة حقيقية خلف باب، وكلها ضمن نفَسين من الجهاز الطبي</span><span class="en">Illustration · breathing numbers from a real room behind a door, all within 2 breaths/min of the medical sensor</span></span></p>
+      </div>
+    </div>
+
+    <div class="badges">
+      <span class="medal"><i></i><span class="ar">الميدالية البرونزية · مسابقة سيف 2026</span><span class="en">Bronze medal · SAIF 2026</span></span>
+      <span class="event"><span class="ar">يُعرض في المؤتمر الثاني للابتكار وريادة الأعمال · جامعة طيبة، المدينة المنورة · <bdi>9–10</bdi> ديسمبر 2026</span><span class="en">Exhibiting at the 2nd Innovation &amp; Entrepreneurship Conference · Taibah University, Madinah · 9–10 Dec 2026</span></span>
+    </div>
   </div>
 
-  <span class="kicker"><span class="ar">مسابقة سيف 2026</span><span class="en">SAIF 2026</span></span>
-  <h1><span class="ar">نبض</span><span class="en">NABD</span><small><span class="ar">NABD</span><span class="en">نبض</span></small></h1>
-  <svg class="ecg" viewBox="0 0 150 34" aria-hidden="true"><path d="M2 20h36l8-16 12 28 9-22 7 10h74" fill="none" stroke="#F2C14E" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-  <p class="sub"><span class="ar">رادار ذكي يقيس تنفّس كل شخص ونبض قلبه من بعيد، عبر الأبواب والحواجز، بدون لمس ولا كاميرا.</span>
-    <span class="en">A smart radar that reads each person's breathing and heart rate from a distance, through doors and barriers, with no touch and no camera.</span></p>
+  <div class="strip" aria-hidden="true">
+    <div class="strip-track">
+      <span><span class="ar">يقرأ عن بُعد، وخلف الباب</span><span class="en">Reads at a distance, and behind doors</span></span>
+      <span><span class="ar">التنفّس ونبض القلب</span><span class="en">Breathing and heart rate</span></span>
+      <span><span class="ar">لكل شخص وحده</span><span class="en">Each person apart</span></span>
+      <span><span class="ar">درجة ثقة لكل قراءة</span><span class="en">A trust score for every reading</span></span>
+      <span><span class="ar">بلا كاميرا ولا لمس</span><span class="en">No camera, no touch</span></span>
+      <span><span class="ar">يعمل على رادار منخفض التكلفة</span><span class="en">Runs on a low-cost radar</span></span>
+      <span><span class="ar">يقرأ عن بُعد، وخلف الباب</span><span class="en">Reads at a distance, and behind doors</span></span>
+      <span><span class="ar">التنفّس ونبض القلب</span><span class="en">Breathing and heart rate</span></span>
+      <span><span class="ar">لكل شخص وحده</span><span class="en">Each person apart</span></span>
+      <span><span class="ar">درجة ثقة لكل قراءة</span><span class="en">A trust score for every reading</span></span>
+      <span><span class="ar">بلا كاميرا ولا لمس</span><span class="en">No camera, no touch</span></span>
+      <span><span class="ar">يعمل على رادار منخفض التكلفة</span><span class="en">Runs on a low-cost radar</span></span>
+    </div>
+  </div>
+</section>
 
-  <figure class="vid">
-    <video controls playsinline preload="none" poster="nabd-video-cover.jpg" src="nabd-video.mp4"></video>
-    <figcaption><span class="ar">المقطع التعريفي · 100 ثانية</span><span class="en">Intro video · 100 s</span></figcaption>
-  </figure>
-  <nav class="boxes">
-    <a class="box first" href="project/index.html">
-      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#42D3B3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h4l2.5-6 4 12 3-9 2 3H22"/></svg></span>
-      <span><b><span class="ar">صفحة المشروع</span><span class="en">The project</span></b>
-        <span class="d"><span class="ar">تعرّف على نبض وكيف يشتغل</span><span class="en">Meet NABD and how it works</span></span></span>
-      <svg class="go" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></a>
-    <a class="box" href="project/plan.html">
-      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#42D3B3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20l5-6 4 3 8-10"/><path d="M15 7h5v5"/></svg></span>
-      <span><b><span class="ar">الخطة ودراسة الجدوى</span><span class="en">Plan &amp; feasibility</span></b>
-        <span class="d"><span class="ar">وش بعد المسابقة، والسوق، والتكلفة</span><span class="en">What's next, the market and the cost</span></span></span>
-      <svg class="go" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></a>
-    <a class="box" href="references/index.html">
-      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#42D3B3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
-      <span><b><span class="ar">المراجع العلمية</span><span class="en">Scientific references</span></b>
-        <span class="d"><span class="ar">الأبحاث والبيانات اللي اعتمدنا عليها</span><span class="en">The research and data we built on</span></span></span>
-      <svg class="go" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></a>
-  </nav>
+<main>
+<!-- ========== 01 جرّبه ========== -->
+<section class="sec" id="try">
+  <div class="wrap">
+    <div class="sec-hd rv">
+      <p class="eyebrow"><b>01</b><span class="ar">جرّبه بنفسك</span><span class="en">Try it yourself</span></p>
+      <h2><span class="ar">اختر غرفة حقيقية، وشاهد ما يقرؤه نبض خلف الباب</span><span class="en">Pick a real room and see what NABD reads behind the door</span></h2>
+      <p><span class="ar">9 غرف سُجّلت خلف باب خشبي، في كل واحدة من شخص إلى 3 أشخاص. اختر غرفة، ثم اضغط «قارن بالجهاز الطبي».</span><span class="en">Nine rooms recorded behind a wooden door, with one to three people in each. Pick a room, then press “Compare with the medical sensor”.</span></p>
+    </div>
 
-  <footer><span class="ar">نبض · مسابقة سيف 2026 · فيصل أنور بالعبيد</span><span class="en">NABD · SAIF 2026 · Faesal Anwar Balobaed</span></footer>
+    <div class="demo rv" id="demo">
+      <div class="rooms" id="rooms" role="group" aria-label="الغرف"></div>
+      <div class="demo-main">
+        <div class="radar">
+          <canvas id="demoCv" role="img" aria-label="خريطة رادار حقيقية خلف باب · Real radar map behind a door"></canvas>
+          <p class="radar-status" id="dStatus" aria-live="polite"></p>
+          <div class="legend">
+            <span><i class="k-est"></i><span class="ar">المكان الذي حدّده نبض</span><span class="en">Where NABD placed the person</span></span>
+            <span class="k-cmp"><i class="k-true"></i><span class="ar">المكان الحقيقي</span><span class="en">True position</span></span>
+            <span><i class="k-heat"></i><span class="ar">المضيء = صدر يتنفّس</span><span class="en">Bright = a breathing chest</span></span>
+          </div>
+        </div>
+        <div class="side">
+          <div class="people" id="dPeople"></div>
+          <div class="demo-act">
+            <button class="tog" id="cmpBtn" type="button" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg><span class="ar">قارن بالجهاز الطبي</span><span class="en">Compare with the medical sensor</span></button>
+            <button class="tog ghost" id="replayBtn" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span class="ar">أعد الاستماع</span><span class="en">Listen again</span></button>
+          </div>
+        </div>
+      </div>
+      <p class="fine"><span class="ar">النتائج محسوبة مسبقًا ببرنامج نبض نفسه على تسجيلات جامعة دارمشتات التقنية (ألمانيا). المقارنة بحزام تنفّس طبي، والأماكن الحقيقية من ملف التسجيل. في تحديد الأماكن أُعطي النظام عدد الأشخاص فقط، والقراءة التي ثقتها أقل من النصف تظهر «غير مؤكد».</span><span class="en">Results computed in advance by the NABD software itself on recordings from TU Darmstadt (Germany). Compared with a medical breathing belt; true positions from the recording file. For locating, the system was told only how many people there were. Readings with less than half confidence show as “Not sure”.</span></p>
+    </div>
+
+    <div class="trust rv">
+      <div class="tcell"><b class="tn"><span data-to="12">12</span><small>/14</small></b>
+        <p><span class="ar">حين أعطى نبض رقمًا، كان صحيحًا في 12 قراءة من 14.</span><span class="en">When NABD gave a number, it was right in 12 readings out of 14.</span></p></div>
+      <div class="tcell"><b class="tn"><span data-to="8">8</span><small>/8</small></b>
+        <p><span class="ar">وحين قال «غير مؤكد»، كان سكوته في محله 8 مرات من 8: قراءته كانت ستخطئ.</span><span class="en">And when it said “Not sure”, it was right to hold back 8 times out of 8: the reading would have been wrong.</span></p></div>
+      <p class="basis"><i></i><span class="ar">مقاس · الغرف التسع نفسها، 22 شخصًا</span><span class="en">Measured · the same nine rooms, 22 people</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 02 النتائج ========== -->
+<section class="sec" id="proof">
+  <div class="wrap">
+    <div class="sec-hd rv">
+      <p class="eyebrow"><b>02</b><span class="ar">النتائج</span><span class="en">Results</span></p>
+      <h2><span class="ar">أرقام مقاسة، لا وعود</span><span class="en">Measured numbers, not promises</span></h2>
+      <p><span class="ar">كل رقم هنا من تسجيلات رادار حقيقية، قارنّاه بجهاز طبي على صدر الشخص.</span><span class="en">Every number here comes from real radar recordings, checked against a medical sensor on the person’s chest.</span></p>
+    </div>
+
+    <div class="modes2">
+      <article class="mcard rv" style="--d:0">
+        <header><span class="mtag"><span class="ar">عن بُعد</span><span class="en">At a distance</span></span><h3><span class="ar">في الغرفة نفسها، بلا حاجز</span><span class="en">In the same room, no barrier</span></h3></header>
+        <img src="assets/fan-open.png" width="420" height="246" loading="lazy" alt="منظر رادار حقيقي في غرفة مفتوحة · Real radar view, open room">
+        <div class="mnums">
+          <div><b dir="ltr"><span data-to="88">88</span>%</b><span><span class="ar">التنفّس</span><span class="en">Breathing</span></span></div>
+          <div><b dir="ltr"><span data-to="80">80</span>%</b><span><span class="ar">نبض القلب</span><span class="en">Heart rate</span></span></div>
+        </div>
+        <p><span class="ar">نسبة الغرف التي قرأها صحيحًا. ونبض القلب تقرؤه شبكتنا العصبية، في غرف لم تتدرّب عليها.</span><span class="en">Share of rooms read right. Heart rate is read by our neural network, in rooms it was not trained on.</span></p>
+        <p class="basis"><i></i><span class="ar">مقاس · مقارنة بحزام صدر وتخطيط قلب طبيين</span><span class="en">Measured · against a medical chest belt and ECG</span></p>
+      </article>
+      <article class="mcard rv" style="--d:1">
+        <header><span class="mtag"><span class="ar">خلف الباب</span><span class="en">Behind a door</span></span><h3><span class="ar">خلف باب خشبي مغلق</span><span class="en">Behind a closed wooden door</span></h3></header>
+        <img src="assets/fan-door.png" width="420" height="246" loading="lazy" alt="منظر رادار حقيقي خلف باب خشبي · Real radar view behind a wooden door">
+        <div class="mnums">
+          <div><b dir="ltr"><span data-to="9">9</span><small>/9</small></b><span><span class="ar">غرف قرأ فيها التنفّس صحيحًا</span><span class="en">rooms with breathing read right</span></span></div>
+          <div><b dir="ltr"><span data-to="16">16</span><small>/22</small></b><span><span class="ar">شخصًا حدّد مكانهم ضمن 50 سم</span><span class="en">people located within 50 cm</span></span></div>
+        </div>
+        <p><span class="ar">أخبرناه بعدد الأشخاص فقط، لا بأماكنهم. وقراءة التنفّس هنا لا تحتاج تدريبًا.</span><span class="en">We told it only how many people, not where. This breathing reading needs no training.</span></p>
+        <p class="basis"><i></i><span class="ar">مقاس · مقارنة بحزام صدر طبي</span><span class="en">Measured · against a medical chest belt</span></p>
+      </article>
+    </div>
+    <p class="mx-def rv"><span class="ar">صحيح = بفرق أقل من نفَسين أو 5 نبضات في الدقيقة عن الجهاز الطبي. والأشخاص في الصور الثلاث هم أنفسهم.</span><span class="en">Right = within 2 breaths or 5 beats per minute of the medical sensor. The same people appear in all three views.</span></p>
+    <article class="wallnote rv">
+      <img src="assets/fan-wall.png" width="420" height="246" loading="lazy" alt="منظر رادار خلف جدار بلوك · Radar view behind a block wall">
+      <div><span class="mtag dim"><span class="ar">قيد الدراسة</span><span class="en">Under study</span></span><h3><span class="ar">خلف الجدران</span><span class="en">Behind walls</span></h3>
+        <p><span class="ar">نعمل عليها الآن، ونتوقع أن ترتفع الدقة مع تدريب أكثر ورادار أعلى حساسية.</span><span class="en">We are working on it now, and expect accuracy to rise with more training and a more sensitive radar.</span></p></div>
+    </article>
+    <details class="more rv">
+      <summary><span class="ar">كيف نرفع الدقة أكثر؟</span><span class="en">How do we raise accuracy further?</span></summary>
+      <ul>
+        <li><span class="ar"><b>أشخاص أكثر:</b> اختبرنا على 5 متطوعين، ونسجّل أشخاصًا أكثر بجهازنا.</span><span class="en"><b>More people:</b> we tested on 5 volunteers, and will record more with our own device.</span></li>
+        <li><span class="ar"><b>بيانات تدريب أوسع:</b> في تجاربنا، ضاعفت دقة النبض.</span><span class="en"><b>Wider training data:</b> in our tests, it doubled heart-rate accuracy.</span></li>
+        <li><span class="ar"><b>رادار أعلى حساسية:</b> الجدار يُضعف الإشارة نحو 25 مرة مقارنة بالباب، ولهذا الجدران قيد الدراسة. وفي محاكاة على تسجيلات حقيقية، رفع الرادار الأحسّ دقة النبض خلف الجدار مرة ونصفًا.</span><span class="en"><b>A more sensitive radar:</b> a wall weakens the signal about 25× compared with a door, which is why walls are under study. In a simulation on real recordings, a more sensitive radar raised heart-rate accuracy behind the wall 1.5×.</span></li>
+        <li><span class="ar"><b>حركة الأشخاص:</b> اليوم ينتظر نبض حتى يثبت الشخص. والقادم: القراءة أثناء الحركة.</span><span class="en"><b>People moving:</b> today NABD waits until the person is still. Next: reading during movement.</span></li>
+      </ul>
+    </details>
+  </div>
+</section>
+
+<!-- ========== 03 لمن ========== -->
+<section class="sec" id="uses">
+  <div class="wrap">
+    <div class="sec-hd rv">
+      <p class="eyebrow"><b>03</b><span class="ar">لمن نبض؟</span><span class="en">Who it’s for</span></p>
+      <h2><span class="ar">عن بُعد في الغرفة، أو خلف الباب المغلق</span><span class="en">At a distance in the room, or behind a closed door</span></h2>
+    </div>
+    <div class="uses">
+      <article class="use rv" style="--d:0">
+        <span class="uic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 5.6a5 5 0 0 0-7.1 0L12 7.3l-1.7-1.7a5 5 0 0 0-7.1 7.1L12 21.5l8.8-8.8a5 5 0 0 0 0-7.1z"/><path d="M6 12h3l1.5-2.5 2 5 1.5-2.5h4"/></svg><i></i><i></i></span>
+        <span class="utag"><span class="ar">عن بُعد</span><span class="en">At a distance</span></span>
+        <h3><span class="ar">الرعاية الصحية</span><span class="en">Healthcare</span></h3>
+        <p class="q"><span class="ar">تنفّس المريض ونبضه من مكانه في الغرفة، بلا أسلاك ولا كاميرا.</span><span class="en">A patient’s breathing and heart rate from where they lie, with no wires and no camera.</span></p>
+        <p class="gain"><span class="ar">مراقبة مستمرة لا تزعج المريض، وتحفظ خصوصيته.</span><span class="en">Continuous monitoring that doesn’t disturb the patient and keeps their privacy.</span></p>
+      </article>
+      <article class="use rv" style="--d:1">
+        <span class="uic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5l8 3.5v6c0 5-3.5 8.3-8 9.8-4.5-1.5-8-4.8-8-9.8V6z"/><path d="M12 8v7M8.5 11.5h7"/></svg><i></i><i></i></span>
+        <span class="utag door"><span class="ar">خلف الباب</span><span class="en">Behind a door</span></span>
+        <h3><span class="ar">الدفاع المدني</span><span class="en">Civil defense</span></h3>
+        <p class="q"><span class="ar">قبل دخول غرفة مليئة بالدخان: هل فيها أحد يتنفّس؟ وأين؟</span><span class="en">Before entering a smoke-filled room: is anyone breathing in there, and where?</span></p>
+        <p class="gain"><span class="ar">يدخل الفريق وهو يعرف إلى أين يتجه.</span><span class="en">The team goes in knowing where to head.</span></p>
+      </article>
+      <article class="use rv" style="--d:2">
+        <span class="uic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2.5" width="14" height="19" rx="1.5"/><circle cx="15.5" cy="12" r="1" fill="currentColor"/><path d="M2.5 21.5h19"/></svg><i></i><i></i></span>
+        <span class="utag door"><span class="ar">خلف الباب</span><span class="en">Behind a door</span></span>
+        <h3><span class="ar">الأمن</span><span class="en">Security</span></h3>
+        <p class="q"><span class="ar">قبل فتح الباب: أين الأشخاص خلفه؟</span><span class="en">Before the door opens: where are the people behind it?</span></p>
+        <p class="gain"><span class="ar">قرار الدخول مبني على معلومة، لا على تخمين.</span><span class="en">The entry decision rests on information, not a guess.</span></p>
+      </article>
+    </div>
+    <p class="fine center rv"><span class="ar">الرادار يعبر الدخان بطبيعته، والتجربة الميدانية خطوتنا القادمة.</span><span class="en">Radar passes through smoke by nature; a field trial is our next step.</span></p>
+  </div>
+</section>
+
+<!-- ========== 04 السوق ========== -->
+<section class="sec" id="market">
+  <div class="wrap">
+    <div class="sec-hd rv">
+      <p class="eyebrow"><b>04</b><span class="ar">دراسة السوق</span><span class="en">Market study</span></p>
+      <h2><span class="ar">السوق في أربعة أسئلة</span><span class="en">The market in four questions</span></h2>
+      <p><span class="ar">ما يهمك كشريك أو مستثمر، باختصار. ولكل رقم مصدره في آخر الصفحة.</span><span class="en">What matters to you as a partner or investor, in short. Every number has its source at the bottom of the page.</span></p>
+    </div>
+
+    <!-- س1 -->
+    <article class="q-card rv">
+      <header class="qh"><span class="qn">1</span><h3><span class="ar">من يشتري؟</span><span class="en">Who buys?</span></h3></header>
+      <div class="buyers">
+        <div class="buyer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5l8 3.5v6c0 5-3.5 8.3-8 9.8-4.5-1.5-8-4.8-8-9.8V6z"/><path d="M12 8v7M8.5 11.5h7"/></svg><b><span class="ar">الدفاع المدني وفرق الإنقاذ</span><span class="en">Civil defense and rescue teams</span></b></div>
+        <div class="buyer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2.5" width="14" height="19" rx="1.5"/><circle cx="15.5" cy="12" r="1" fill="currentColor"/></svg><b><span class="ar">الجهات الأمنية</span><span class="en">Security agencies</span></b></div>
+        <div class="buyer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V8l9-5 9 5v13"/><path d="M9 21v-6h6v6M12 7v4M10 9h4"/></svg><b><span class="ar">المستشفيات ودور الرعاية والرعاية المنزلية</span><span class="en">Hospitals, care homes and home care</span></b></div>
+      </div>
+      <p class="q-note"><span class="ar">ولاحقًا: مصنّعو الرادارات والأجهزة الطبية، بترخيص البرنامج.</span><span class="en">Later: radar and medical-device makers, by licensing the software.</span></p>
+    </article>
+
+    <!-- س2 -->
+    <article class="q-card rv">
+      <header class="qh"><span class="qn">2</span><h3><span class="ar">كم يُنفق في هذا السوق؟</span><span class="en">How much is spent?</span></h3></header>
+      <div class="mstats">
+        <div class="ms"><b dir="ltr"><span data-to="0.33" data-dec="2">0.33</span>–<span data-to="1.8" data-dec="1">1.8</span></b><span class="u"><span class="ar">مليار $ سنويًا</span><span class="en">billion $ a year</span></span>
+          <p><span class="ar">على أجهزة قياس النبض والتنفّس دون لمس، في العالم (2025). ويُتوقع <bdi>0.73–8.9</bdi> مليار $ بحلول 2034.</span><span class="en">on no-touch heart and breathing monitors worldwide (2025). Expected: $0.73–8.9 billion by 2034.</span><sup><a href="#s1">1</a>,<a href="#s2">2</a></sup></p></div>
+        <div class="ms"><b dir="ltr"><span data-to="250">250</span>–<span data-to="330">330</span></b><span class="u"><span class="ar">مليون $ سنويًا</span><span class="en">million $ a year</span></span>
+          <p><span class="ar">على رادارات كشف الأشخاص خلف الجدران، في العالم (<bdi>2025–2026</bdi>). ويُتوقع <bdi>353–735</bdi> مليون $ خلال نحو 7 سنوات.</span><span class="en">on radars that detect people behind walls worldwide (2025–2026). Expected: $353–735 million within about 7 years.</span><sup><a href="#s3">3</a>,<a href="#s4">4</a></sup></p></div>
+        <div class="ms"><b dir="ltr"><span data-to="1.6" data-dec="1">1.6</span> → <span data-to="2.5" data-dec="1">2.5</span></b><span class="u"><span class="ar">مليار $</span><span class="en">billion $</span></span>
+          <p><span class="ar">سوق الرعاية الصحية المنزلية في السعودية، من 2024 إلى 2030.</span><span class="en">Saudi home-healthcare market, from 2024 to 2030.</span><sup><a href="#s6">6</a></sup></p></div>
+        <div class="ms"><b dir="ltr">+<span data-to="50">50</span>%</b><span class="u"><span class="ar">توطين</span><span class="en">localisation</span></span>
+          <p><span class="ar">مستهدف توطين الإنفاق على المعدات والخدمات العسكرية في السعودية بحلول 2030.</span><span class="en">Saudi Arabia’s 2030 target for localising spending on defence equipment and services.</span><sup><a href="#s7">7</a></sup></p></div>
+      </div>
+      <p class="q-note"><span class="ar"><b>والمستثمرون يموّلون هذا المجال:</b> الشركة المطوّرة لجهاز المراقبة الطبي بالرادار XK300 جمعت 10 ملايين $ في 2021.</span><span class="en"><b>Investors fund this field:</b> the company behind the XK300 medical radar monitor raised $10 million in 2021.</span><sup><a href="#s5">5</a></sup></p>
+      <p class="basis src"><i></i><span class="ar">مصدر · تقديرات شركات أبحاث تختلف تعريفاتها، لذلك نعرضها نطاقًا</span><span class="en">Sourced · research-firm estimates with different definitions, so we show ranges</span></p>
+    </article>
+
+    <!-- س3 -->
+    <article class="q-card rv">
+      <header class="qh"><span class="qn">3</span><h3><span class="ar">لماذا يختارون نبض؟</span><span class="en">Why choose NABD?</span></h3></header>
+      <div class="why3">
+        <div class="price">
+          <h4><span class="ar">سعر جهاز الرادار: مئات الدولارات، لا عشرات الآلاف</span><span class="en">Radar price: hundreds of dollars, not tens of thousands</span></h4>
+          <div class="prow"><div class="pl"><span><span class="ar">نبض على رادار استهلاكي</span><span class="en">NABD on a consumer radar</span></span><b>$600</b></div>
+            <div class="ptrack" dir="ltr"><i class="pseg us" style="--a:0;--b:25.9"></i></div></div>
+          <div class="prow"><div class="pl"><span><span class="ar">رادارات متخصصة للرؤية خلف الجدران</span><span class="en">Specialist through-wall radars</span></span><b class="them">$6,000–70,000</b></div>
+            <div class="ptrack" dir="ltr"><i class="pseg lead" style="--a:0;--b:59.3"></i><i class="pseg them" style="--a:59.3;--b:94.8"></i></div></div>
+          <div class="pticks" dir="ltr"><span style="--at:0">$100</span><span style="--at:33.33">$1k</span><span style="--at:66.67">$10k</span><span style="--at:100">$100k</span></div>
+          <p class="x10"><b><span class="ar">أرخص 10 مرات على الأقل</span><span class="en">At least 10× cheaper</span></b><span class="ar">على مقياس لوغاريتمي: كل خط أغلى 10 مرات من الذي قبله.</span><span class="en">Log scale: each mark is 10× the one before.</span><sup><a href="#s18">18</a>,<a href="#s13">13</a>,<a href="#s22">22</a></sup></p>
+        </div>
+        <div class="tw">
+          <table class="cmp-t">
+            <thead><tr><th scope="col"></th>
+              <th scope="col" class="us"><span class="ar">نبض</span><span class="en">NABD</span></th>
+              <th scope="col"><span class="ar">الساعات والأساور</span><span class="en">Watches &amp; bands</span></th>
+              <th scope="col"><span class="ar">مراقبة بالرادار داخل الغرفة</span><span class="en">In-room radar monitors</span></th>
+              <th scope="col"><span class="ar">رادارات الرؤية خلف الجدار</span><span class="en">Through-wall radars</span></th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><span class="ar">بلا لمس، ولا يلبس الشخص شيئًا</span><span class="en">No touch, nothing to wear</span></th><td class="us y">✓</td><td class="n">✗</td><td class="y">✓</td><td class="y">✓</td></tr>
+              <tr><th scope="row"><span class="ar">يعمل خلف باب مغلق</span><span class="en">Works behind a closed door</span></th><td class="us y">✓</td><td class="n">✗</td><td class="n">✗</td><td class="y">✓</td></tr>
+              <tr><th scope="row"><span class="ar">رقم تنفّس لكل شخص خلف الباب، مقارن بجهاز طبي</span><span class="en">A breathing number for each person behind the door, checked against a medical sensor</span></th><td class="us y">✓</td><td class="n">✗</td><td class="n">✗</td><td class="n">✗</td></tr>
+              <tr><th scope="row"><span class="ar">سعر الجهاز</span><span class="en">Device price</span></th><td class="us t">$600</td><td class="t"><span class="ar">حسب الجهاز</span><span class="en">Varies</span></td><td class="t"><span class="ar">غير معلن</span><span class="en">Not published</span></td><td class="t"><bdi>$6,000–70,000</bdi></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <p class="q-note"><span class="ar">✓ و✗ حسب ما هو منشور عن كل فئة وما وجدناه في بحثنا. الأجهزة الموجودة إما تحتاج الشخص قريبًا أو لابسًا الجهاز، أو تكشف خلف الجدار وجود أحد فقط. <b>ونبض يعطي رقم تنفّس كل شخص خلف الباب، ومعه درجة ثقة.</b></span><span class="en">✓ and ✗ follow what is published about each category and what our research found. Existing devices either need the person close by or wearing them, or only detect that someone is behind a wall. <b>NABD gives each person’s breathing number behind the door, with a trust score.</b></span></p>
+      <details class="more">
+        <summary><span class="ar">جدول المنافسين الكامل، بالأسماء والمصادر</span><span class="en">The full competitor table, with names and sources</span></summary>
+        <div class="tw"><table class="rt">
+          <thead><tr><th><span class="ar">الجهاز</span><span class="en">Device</span></th><th><span class="ar">ماذا يقيس</span><span class="en">What it measures</span></th><th><span class="ar">شرطه أو حدّه</span><span class="en">Requirement or limit</span></th><th><span class="ar">السعر المعلن</span><span class="en">Published price</span></th></tr></thead>
+          <tbody>
+            <tr><td><b><span class="ar">حساس تحت المرتبة</span><span class="en">Under-mattress sensor</span></b><br><span class="ar">مثل Withings Sleep Analyzer</span><span class="en">e.g. Withings Sleep Analyzer</span><sup><a href="#s8">8</a></sup></td><td><span class="ar">النبض والتنفّس أثناء النوم</span><span class="en">Heart rate and breathing during sleep</span></td><td><span class="ar">يجب أن يكون الشخص نائمًا على سريره</span><span class="en">The person must be asleep in bed</span></td><td><bdi>$170–200</bdi></td></tr>
+            <tr><td><b><span class="ar">القياس من فيديو الوجه</span><span class="en">Face-video measurement</span></b><br><span class="ar">مثل تطبيق Anura</span><span class="en">e.g. the Anura app</span><sup><a href="#s9">9</a></sup></td><td><span class="ar">النبض من تغيّرات تدفّق الدم في الوجه</span><span class="en">Heart rate from blood-flow changes in the face</span></td><td><span class="ar">يبقى الوجه أمام الكاميرا 30 ثانية، بإضاءة كافية</span><span class="en">The face stays in front of the camera for 30 s, in enough light</span></td><td><span class="ar">نسخة مجانية محدودة</span><span class="en">A limited free version</span></td></tr>
+            <tr><td><b><span class="ar">جهاز مراقبة طبي بالرادار</span><span class="en">Medical radar monitor</span></b><br><span class="ar">مثل XK300، بموافقة FDA في 2021</span><span class="en">e.g. XK300, FDA-cleared in 2021</span><sup><a href="#s10">10</a></sup></td><td><span class="ar">النبض والتنفّس وقت الراحة، والحركة والوجود</span><span class="en">Resting heart and breathing rates, motion and presence</span></td><td><span class="ar">داخل الغرفة نفسها</span><span class="en">Inside the same room</span></td><td><span class="ar">غير معلن</span><span class="en">Not published</span></td></tr>
+            <tr><td><b><span class="ar">الساعات والأساور الذكية</span><span class="en">Smartwatches and bands</span></b></td><td><span class="ar">النبض</span><span class="en">Heart rate</span></td><td><span class="ar">يجب أن يلبسها الشخص</span><span class="en">The person must wear it</span></td><td><span class="ar">حسب الجهاز</span><span class="en">Varies</span></td></tr>
+            <tr><td><b><span class="ar">كاشف أحياء تحت الأنقاض</span><span class="en">Rubble survivor detector</span></b><br><span class="ar">مثل FINDER من ناسا</span><span class="en">e.g. NASA’s FINDER</span><sup><a href="#s11">11</a></sup></td><td><span class="ar">هل يوجد أحياء (حتى 5)، من نبضهم وتنفّسهم، ومكانهم التقريبي</span><span class="en">Whether living people are there (up to 5), from heartbeat and breathing, and roughly where</span></td><td><span class="ar">مصمّم للأنقاض ولكشف الوجود، ولم نجد دقة منشورة لأرقام النبض مقارنة بجهاز طبي</span><span class="en">Built for rubble and for detecting presence; we found no published heart-rate accuracy against a medical device</span></td><td><span class="ar">غير معلن</span><span class="en">Not published</span></td></tr>
+            <tr><td><b><span class="ar">كاشف ناجين تحت الأنقاض</span><span class="en">Rubble survivor detector</span></b><br><span class="ar">مثل LifeLocator</span><span class="en">e.g. LifeLocator</span><sup><a href="#s12">12</a></sup></td><td><span class="ar">هل توجد حركة أو تنفّس، وبُعد الشخص</span><span class="en">Whether there is motion or breathing, and how far away</span></td><td><span class="ar">لا يعطي أرقام النبض ولا التنفّس</span><span class="en">Gives no heart or breathing rates</span></td><td><span class="ar">غير معلن</span><span class="en">Not published</span></td></tr>
+            <tr><td><b><span class="ar">رادار يدوي للشرطة</span><span class="en">Handheld police radar</span></b><br><span class="ar">مثل Range-R</span><span class="en">e.g. Range-R</span><sup><a href="#s13">13</a></sup></td><td><span class="ar">هل توجد حركة أو تنفّس خلف الجدار</span><span class="en">Whether there is motion or breathing behind a wall</span></td><td><span class="ar">لا يعطي أرقام النبض ولا التنفّس</span><span class="en">Gives no heart or breathing rates</span></td><td><span class="ar">نحو 6,000 $ (2015)</span><span class="en">About $6,000 (2015)</span></td></tr>
+            <tr class="us"><td><b><span class="ar">نبض</span><span class="en">NABD</span></b></td><td><span class="ar">تنفّس كل شخص وحده بالأرقام، ونبضه في الغرفة المفتوحة، مع درجة ثقة، ويسكت حين يشك</span><span class="en">Each person’s breathing as a number, and heart rate in an open room, with a trust score; silent when unsure</span></td><td><span class="ar">عن بُعد دون لمس؛ التنفّس خلف الأبواب والجدران، والنبض خلفها قيد التطوير. حتى 5 أشخاص، من 1 إلى 4 م</span><span class="en">From a distance with no touch; breathing behind doors and walls, heart rate behind them in development; up to 5 people, 1–4 m away</span></td><td><span class="ar">قيد التطوير · يعمل على رادار بنحو 600 $</span><span class="en">In development · runs on a radar of about $600</span></td></tr>
+          </tbody></table></div>
+        <p><span class="ar">وفي الأبحاث، قرأ فريق MIT النبض خلف جدار جبس لشخص جالس، وطوّره إلى جهاز يُستخدم في دراسات صحية. وما يضيفه نبض: رقم لكل شخص مع درجة ثقة، ودقة مقارنة بأجهزة طبية، على بيانات فريق آخر خلف باب خشبي وجدار بلوك 17 سم وحتى 5 أشخاص. وهي بيانات قال أصحابها إن قياس النبض منها بالطرق المباشرة لم يبدُ ممكنًا.</span><span class="en">In research, an MIT team read heart rate behind a drywall for one seated person, and turned it into a device used in health studies. What NABD adds: a number for each person with a trust score, and accuracy checked against medical sensors, on another team’s data behind a wooden door and a 17 cm block wall with up to five people. The team that published this data said estimating heart rate from it with straightforward approaches did not seem possible.</span><sup><a href="#s14">14</a>,<a href="#s15">15</a>,<a href="#s16">16</a></sup></p>
+      </details>
+    </article>
+
+    <!-- س4 -->
+    <article class="q-card rv">
+      <header class="qh"><span class="qn">4</span><h3><span class="ar">كيف نربح؟</span><span class="en">How do we earn?</span></h3></header>
+      <p class="q-lead"><span class="ar">قيمة نبض في البرنامج، لذلك يعمل على رادار متاح، ويدخل السوق من ثلاث طرق:</span><span class="en">NABD’s value is in the software, so it runs on an available radar and reaches the market three ways:</span></p>
+      <div class="routes">
+        <div class="route"><span class="chip now"><span class="ar">نبدأ بها</span><span class="en">We start here</span></span>
+          <h4><span class="ar">الإنقاذ والأمن</span><span class="en">Rescue and security</span></h4>
+          <p><span class="ar">جهاز جاهز للدفاع المدني والجهات الأمنية، مع ترخيص سنوي للبرنامج وتدريب ودعم.</span><span class="en">A ready device for civil defense and security agencies, with a yearly software licence, training and support.</span></p>
+          <p class="rev"><span class="ar">الدخل: بيع الجهاز + ترخيص سنوي</span><span class="en">Revenue: device sale + yearly licence</span></p></div>
+        <div class="route"><span class="chip now"><span class="ar">نبدأ بها</span><span class="en">We start here</span></span>
+          <h4><span class="ar">الرعاية الصحية</span><span class="en">Healthcare</span></h4>
+          <p><span class="ar">مراقبة تنفّس المرضى وكبار السن ونبضهم عن بُعد، في البيوت ودور الرعاية والمستشفيات.</span><span class="en">Remote monitoring of patients’ and elderly people’s breathing and heart rate, at home, in care homes and in hospitals.</span></p>
+          <p class="rev"><span class="ar">الدخل: اشتراك شهري أو بيع مباشر</span><span class="en">Revenue: monthly subscription or direct sale</span></p></div>
+        <div class="route"><span class="chip next"><span class="ar">لاحقًا</span><span class="en">Later</span></span>
+          <h4><span class="ar">مصنّعو الأجهزة</span><span class="en">Device makers</span></h4>
+          <p><span class="ar">نرخّص عقل نبض لمصنّعي الرادارات والأجهزة الطبية، فيكسبون قدرة قياس جاهزة.</span><span class="en">We license the NABD Engine to radar and medical-device makers, who gain a ready-made measuring capability.</span></p>
+          <p class="rev"><span class="ar">الدخل: رسوم على كل جهاز يُباع</span><span class="en">Revenue: a fee per unit sold</span></p></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ========== 05 الجدوى ========== -->
+<section class="sec" id="plan">
+  <div class="wrap">
+    <div class="sec-hd rv">
+      <p class="eyebrow"><b>05</b><span class="ar">الجدوى والخطة</span><span class="en">Feasibility &amp; plan</span></p>
+      <h2><span class="ar">6 أشهر من النموذج الأولي إلى أول عميل</span><span class="en">Six months from prototype to first customer</span></h2>
+      <p><span class="ar">أول جهاز يعمل خلال 3 أشهر. في أفضل الظروف، مع شريك ودعم، والمدد تقديرية.</span><span class="en">A first working device within 3 months. Best case, with a partner and support; durations are estimates.</span></p>
+    </div>
+
+    <div class="today rv"><span class="chip now"><span class="ar">اليوم</span><span class="en">Today</span></span><p><span class="ar">برنامج يعمل، مُختبر على تسجيلات حقيقية (مستوى الجاهزية التقنية 4).</span><span class="en">Working software, tested on real recordings (TRL 4).</span></p></div>
+
+    <ol class="tl rv">
+      <li style="--d:0"><span class="tnum">1</span><p class="when"><span class="ar">الشهر 1</span><span class="en">Month 1</span></p>
+        <h4><span class="ar">نبض لحظي على رادار</span><span class="en">Real-time NABD on a radar</span></h4>
+        <p class="ok2"><span class="ar">النجاح: عرض حي يقرأ التنفّس خلف باب، ونقارنه بحزام طبي.</span><span class="en">Success: a live demo reading breathing behind a door, checked against a medical belt.</span></p></li>
+      <li style="--d:1"><span class="tnum">2</span><p class="when"><span class="ar">الشهر 2</span><span class="en">Month 2</span></p>
+        <h4><span class="ar">أول جهاز محمول بشاشة عربية</span><span class="en">A first portable device with an Arabic screen</span></h4>
+        <p class="ok2"><span class="ar">النجاح: جهاز يعمل في أي مكان، بلا مختبر.</span><span class="en">Success: a device that works anywhere, with no lab.</span></p></li>
+      <li style="--d:2"><span class="tnum">3</span><p class="when"><span class="ar">الشهر 3</span><span class="en">Month 3</span></p>
+        <h4><span class="ar">تجربة مجانية عند جهة</span><span class="en">A free trial with a partner</span></h4>
+        <p class="ok2"><span class="ar">النجاح: تقرير تجربة تكتبه الجهة بنفسها.</span><span class="en">Success: a trial report written by the partner itself.</span></p></li>
+      <li style="--d:3"><span class="tnum">4</span><p class="when"><span class="ar">الأشهر 4 إلى 6</span><span class="en">Months 4–6</span></p>
+        <h4><span class="ar">أول عقد، وأول دفعة أجهزة مع شريك تصنيع محلي</span><span class="en">A first contract and a first batch with a local manufacturer</span></h4>
+        <p class="ok2"><span class="ar">النجاح: أول عميل يدفع.</span><span class="en">Success: a first paying customer.</span></p></li>
+    </ol>
+    <p class="fine tl-note rv"><span class="ar">وبالتوازي: نطوّر قراءة النبض خلف الأبواب والجدران برادار أعلى حساسية وبيانات أكثر. وهذا لا يؤخّر المنتج الأول، لأنه يقوم على التنفّس، والتنفّس لا يحتاج تدريبًا.</span><span class="en">In parallel, we keep improving heart rate behind doors and walls with a more sensitive radar and more data. This does not delay the first product: it is built on breathing, and breathing needs no training.</span></p>
+
+    <div class="feas">
+      <article class="fcard rv" style="--d:0">
+        <h3><span class="ar">تكلفة الجهاز الأول</span><span class="en">Cost of the first device</span></h3>
+        <ul class="cost">
+          <li><span><span class="ar">رادار من الفئة التي اختبرنا على بياناتها</span><span class="en">A radar of the class behind our test data</span><sup><a href="#s18">18</a></sup></span><b><span class="ar">نحو 600 $</span><span class="en">about $600</span></b></li>
+          <li><span><span class="ar">حاسب صغير للذكاء الاصطناعي</span><span class="en">A small AI computer</span><sup><a href="#s17">17</a></sup></span><b>$249</b></li>
+          <li><span><span class="ar">شاشة وبطارية وهيكل وكابلات</span><span class="en">Screen, battery, case and cables</span></span><b><span class="ar">نحو 200 $</span><span class="en">about $200</span><em><span class="ar">تقديرنا</span><span class="en">our estimate</span></em></b></li>
+          <li class="sum"><span><span class="ar">المجموع</span><span class="en">Total</span></span><b><span class="ar">نحو 1,050 $</span><span class="en">about $1,050</span></b></li>
+        </ul>
+        <p class="fine"><span class="ar">القطع بمئات الدولارات، والقيمة في البرنامج. وللجدران لاحقًا: رادار أعلى حساسية، بعرض سعر.</span><span class="en">The parts cost hundreds of dollars; the value is in the software. For walls, later: a more sensitive radar, priced on quote.</span></p>
+      </article>
+      <article class="fcard rv" style="--d:1">
+        <h3><span class="ar">لماذا الفكرة مجدية؟</span><span class="en">Why is it viable?</span></h3>
+        <ol class="nl">
+          <li><span class="ar"><b>تتحسّن من جهتين:</b> رادار أفضل، وشبكة تتعلّم أكثر مع كل بيانات جديدة.</span><span class="en"><b>Improves two ways:</b> a better radar, and a network that learns more from every new dataset.</span></li>
+          <li><span class="ar"><b>تتحسّن بالتحديث:</b> كل جهاز يُباع يستفيد من كل تطوير جديد في البرنامج.</span><span class="en"><b>Improves with updates:</b> every device sold benefits from every software improvement.</span></li>
+          <li><span class="ar"><b>سوقان كبيران:</b> القياس عن بُعد في الرعاية الصحية، والقراءة خلف الحواجز في الإنقاذ والأمن.</span><span class="en"><b>Two large markets:</b> remote measurement in healthcare, and behind-barrier reading in rescue and security.</span></li>
+          <li><span class="ar"><b>توجّه وطني:</b> نمو الرعاية المنزلية، وأولوية التوطين.</span><span class="en"><b>National direction:</b> growing home healthcare, and localisation as a priority.</span></li>
+        </ol>
+      </article>
+      <article class="fcard rv" style="--d:2">
+        <h3><span class="ar">التمويل خطوة بخطوة</span><span class="en">Funding, step by step</span></h3>
+        <ol class="nl">
+          <li><span class="ar"><b>شريك أو جهة داعمة:</b> للأشهر الثلاثة الأولى (الجهاز الأول والتجربة).</span><span class="en"><b>A partner or backer:</b> for the first three months (first device and trial).</span></li>
+          <li><span class="ar"><b>برنامج منح الابتكار السعودي</b> (هيئة تنمية البحث والتطوير والابتكار): منح بلا حصة ملكية.</span><span class="en"><b>Saudi Innovation Grants Program</b> (RDIA): grants with no equity stake.</span><sup><a href="#s19">19</a></sup></li>
+          <li><span class="ar"><b>برامج تسريع الشركات التقنية الناشئة،</b> مثل برنامج مدينة الملك عبدالعزيز للعلوم والتقنية.</span><span class="en"><b>Deep-tech startup accelerators,</b> such as KACST’s programme.</span><sup><a href="#s20">20</a></sup></li>
+          <li><span class="ar"><b>شريك صناعي أو مستثمر:</b> لأول دفعة أجهزة (الأشهر 4 إلى 6).</span><span class="en"><b>An industrial partner or investor:</b> for the first batch of devices (months 4–6).</span></li>
+        </ol>
+      </article>
+    </div>
+
+    <details class="more rv">
+      <summary><span class="ar">المخاطر، وكيف نتعامل معها</span><span class="en">Risks, and how we handle them</span></summary>
+      <div class="tw"><table class="rt risk">
+        <thead><tr><th><span class="ar">الخطر</span><span class="en">Risk</span></th><th><span class="ar">كيف نتعامل معه</span><span class="en">How we handle it</span></th></tr></thead>
+        <tbody>
+          <tr><td><span class="ar">الجدران السميكة تُضعف الإشارة</span><span class="en">Thick walls weaken the signal</span></td><td><span class="ar">رادار أعلى حساسية: في محاكاة على تسجيلات حقيقية رفع دقة النبض خلف الجدار من <bdi>26%</bdi> إلى <bdi>39%</bdi>. ومعه بيانات أكثر.</span><span class="en">A more sensitive radar: in a simulation on real recordings it raised heart-rate accuracy behind a wall from 26% to 39%. Plus more data.</span></td></tr>
+          <tr><td><span class="ar">حركة الأشخاص</span><span class="en">People moving</span></td><td><span class="ar">اليوم ينتظر نبض حتى يثبت الشخص. والقادم: القراءة أثناء الحركة، بتسجيلات فيها حركة.</span><span class="en">Today NABD waits until the person is still. Next: reading during movement, using recordings with motion.</span></td></tr>
+          <tr><td><span class="ar">الاعتماد على رادار مستورد</span><span class="en">Relying on an imported radar</span></td><td><span class="ar">نبني جهازنا مع شريك، على رادار يمكن توفيره محليًا.</span><span class="en">We build our own device with a partner, on a radar we can source locally.</span></td></tr>
+          <tr><td><span class="ar">التراخيص</span><span class="en">Licensing</span></td><td><span class="ar">رادارات هذه الفئة تعمل في نطاق الموجات فائقة العرض، وهو منظّم في السعودية (من 6 إلى 8.5 جيجاهرتز)، ويحتاج الجهاز اعتماد هيئة الاتصالات والفضاء والتقنية. والاستخدام الطبي يحتاج اعتماد الهيئة العامة للغذاء والدواء، ولذلك نبدأ بالإنقاذ والأمن.</span><span class="en">Radars of this class work in the ultra-wideband range, which Saudi Arabia regulates (6–8.5 GHz); the device needs approval from the Communications, Space &amp; Technology Commission. Medical use needs Saudi FDA approval, which is why we start with rescue and security.</span><sup><a href="#s21">21</a></sup></td></tr>
+          <tr><td><span class="ar">الخصوصية</span><span class="en">Privacy</span></td><td><span class="ar">الرادار لا يصوّر الوجوه ولا يسجّل الصوت، ويُخرج أرقامًا فقط.</span><span class="en">The radar takes no pictures of faces and records no sound; it outputs numbers only.</span></td></tr>
+          <tr><td><span class="ar">قلة بيانات النبض المحلية</span><span class="en">Too little local heart-rate data</span></td><td><span class="ar">تسجيلات مع جامعة أو مستشفى جامعي بموافقة لجنة أخلاقيات البحث، بالتوازي مع المنتج. والتنفّس لا يحتاج تدريبًا.</span><span class="en">Recordings with a university or university hospital, with research-ethics approval, in parallel with the product. Breathing needs no training.</span></td></tr>
+          <tr><td><span class="ar">المنافسة العالمية</span><span class="en">Global competition</span></td><td><span class="ar">قراءة لكل شخص عن بُعد وخلف الحواجز مع درجة ثقة، ودعم محلي بالعربية.</span><span class="en">A reading for every person, from a distance and behind barriers, with a trust score, and local Arabic support.</span></td></tr>
+          <tr><td><span class="ar">الخطأ في الميدان</span><span class="en">Mistakes in the field</span></td><td><span class="ar">يسكت نبض حين يشك، فلا يعطي رقمًا خاطئًا وهو واثق.</span><span class="en">NABD stays silent when unsure, so it does not give a wrong number with confidence.</span></td></tr>
+        </tbody></table></div>
+      <p class="fine"><span class="ar">قد يستغرق الاعتماد الطبي أكثر من سنة، وحتى يكتمل نعمل مع المستشفيات بتجارب بحثية.</span><span class="en">Medical approval may take longer than a year; until then, we work with hospitals through research trials.</span></p>
+    </details>
+  </div>
+</section>
+
+<!-- ========== 06 الطلب والتواصل ========== -->
+<section class="sec ask" id="contact">
+  <div class="wrap">
+    <div class="sec-hd rv">
+      <p class="eyebrow"><b>06</b><span class="ar">للتعاون</span><span class="en">Work with us</span></p>
+      <h2><span class="ar">نرحّب بالتعاون</span><span class="en">We welcome collaboration</span></h2>
+      <p><span class="ar">مع جهات التجربة، والشركاء الصناعيين، والجهات الداعمة.</span><span class="en">With trial sites, industrial partners and supporting bodies.</span></p>
+    </div>
+    <div class="asks">
+      <div class="askc rv" style="--d:0"><span class="an">1</span><h3><span class="ar">شريك صناعي</span><span class="en">An industrial partner</span></h3><p><span class="ar">تبني الجهاز معنا، على رادار يمكن توفيره محليًا.</span><span class="en">Builds the device with us, on a radar we can source locally.</span></p></div>
+      <div class="askc rv" style="--d:1"><span class="an">2</span><h3><span class="ar">جهة داعمة</span><span class="en">A supporting body</span></h3><p><span class="ar">لأول دفعة أجهزة، وأول تجربة ميدانية.</span><span class="en">For the first batch of devices and the first field trial.</span></p></div>
+      <div class="askc rv" style="--d:2"><span class="an">3</span><h3><span class="ar">جهة تجربة</span><span class="en">A trial site</span></h3><p><span class="ar">دفاع مدني، أو جهة أمنية، أو منشأة صحية.</span><span class="en">Civil defense, a security agency, or a health facility.</span></p></div>
+    </div>
+    <div class="start rv">
+      <h3 class="flow-hd"><span class="ar">كيف نبدأ معك؟</span><span class="en">How we start with you</span></h3>
+      <ol class="flow">
+        <li><b><span class="ar">عرض حي عندك</span><span class="en">A live demo at your site</span></b><span><span class="ar">خلف أبوابك أنت</span><span class="en">Behind your own doors</span></span></li>
+        <li><b><span class="ar">تجربة مجانية</span><span class="en">A free trial</span></b><span><span class="ar">مع فريقك، في موقعك</span><span class="en">With your team, at your site</span></span></li>
+        <li><b><span class="ar">النتائج بيدك</span><span class="en">Results in your hands</span></b><span><span class="ar">تقرير بنتائجك، تكتبه أنت</span><span class="en">A report of your results, written by you</span></span></li>
+        <li><b><span class="ar">اتفاق تجريبي</span><span class="en">A pilot agreement</span></b><span><span class="ar">أول أجهزة لفريقك</span><span class="en">The first devices for your team</span></span></li>
+      </ol>
+    </div>
+    <article class="job rv">
+      <div class="job-txt">
+        <span class="chip job-chip"><span class="ar">فرصة عمل</span><span class="en">Open to work</span></span>
+        <h3><span class="ar">تبحث عن موظف يبني ويطوّر شغلك؟</span><span class="en">Looking for someone to build and improve your work?</span></h3>
+        <p><span class="ar">فيصل، مطوّر نبض، متاح لوظيفة أو مشروع: في شركة تقنية، أو في أي شركة تحتاج من يبني لها المواقع والأنظمة ويطوّر شغلها بأدوات الذكاء الاصطناعي، من الفكرة إلى التشغيل.</span><span class="en">Faesal, NABD’s creator, is open to a job or project: at a tech company, or at any company that needs someone to build its websites and systems and improve its work with AI tools, from idea to launch.</span></p>
+        <ul class="skills">
+          <li><span class="ar">مواقع وصفحات تفاعلية</span><span class="en">Interactive websites</span></li>
+          <li><span class="ar">أنظمة وأتمتة للأعمال</span><span class="en">Business systems &amp; automation</span></li>
+          <li><span class="ar">ذكاء اصطناعي وتحليل بيانات</span><span class="en">AI &amp; data analysis</span></li>
+          <li><span class="ar">عروض ومقاطع شرح</span><span class="en">Presentations &amp; explainer videos</span></li>
+        </ul>
+        <p class="proof"><span class="ar">الدليل أمامك: هذا الموقع، والعرض الحي، وبرنامج نبض، بناها بنفسه بأدوات الذكاء الاصطناعي.</span><span class="en">The proof is in front of you: this website, the live demo and the NABD software, all built by him with AI tools.</span></p>
+      </div>
+      <a class="btn job-btn ar" href="https://wa.me/966505586924?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%81%D9%8A%D8%B5%D9%84%D8%8C%20%D8%B4%D9%81%D8%AA%20%D9%85%D9%88%D9%82%D8%B9%20%D9%86%D8%A8%D8%B6%20%D9%88%D8%B9%D9%86%D8%AF%D9%8A%20%D9%81%D8%B1%D8%B5%D8%A9%20%D8%B9%D9%85%D9%84%20%D8%A3%D9%88%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9%20%D9%84%D9%83" target="_blank" rel="noopener">عندي فرصة لك</a>
+      <a class="btn job-btn en" href="https://wa.me/966505586924?text=Hello%20Faesal%2C%20I%20saw%20the%20NABD%20website%20and%20I%20have%20a%20job%20or%20project%20for%20you" target="_blank" rel="noopener">I have an opportunity</a>
+    </article>
+    <div class="contact rv">
+      <div class="who"><span class="av"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h4l2.5-6 4 12 3-9 2 3H22"/></svg></span>
+        <div><b><span class="ar">فيصل أنور بالعبيد</span><span class="en">Faesal Anwar Balobaed</span></b><span><span class="ar">مطوّر نبض</span><span class="en">Creator of NABD</span></span></div></div>
+      <div class="cbtns">
+        <a class="cbtn wa ar" href="https://wa.me/966505586924?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B4%D9%81%D8%AA%20%D9%85%D9%88%D9%82%D8%B9%20%D9%86%D8%A8%D8%B6%20%D9%88%D8%A3%D8%A8%D9%8A%20%D8%A3%D8%AA%D9%88%D8%A7%D8%B5%D9%84%20%D9%85%D8%B9%D9%83%D9%85" target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>
+          <span><small><span class="ar">واتساب</span></small><b><span class="ar">راسلنا الآن</span></b></span></a>
+        <a class="cbtn wa en" href="https://wa.me/966505586924?text=Hello%2C%20I%20saw%20the%20NABD%20website%20and%20would%20like%20to%20get%20in%20touch" target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>
+          <span><small><span class="en">WhatsApp</span></small><b><span class="en">Message us</span></b></span></a>
+        <div class="cbtn"><a class="cl" href="tel:+966505586924"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
+          <span><small><span class="ar">اتصال</span><span class="en">Call</span></small><b dir="ltr">+966 50 558 6924</b></span></a><button class="cp" type="button" data-copy="+966505586924"><span class="ar">نسخ</span><span class="en">Copy</span></button></div>
+        <div class="cbtn"><a class="cl" href="mailto:4faissalmail@gmail.com"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="M3 6l9 7 9-7"/></svg>
+          <span><small><span class="ar">البريد</span><span class="en">Email</span></small><b dir="ltr">4faissalmail@gmail.com</b></span></a><button class="cp" type="button" data-copy="4faissalmail@gmail.com"><span class="ar">نسخ</span><span class="en">Copy</span></button></div>
+      </div>
+      <p class="nda"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span class="ar">تفاصيل الطريقة متاحة للشريك الجاد بعد اتفاقية سرية.</span><span class="en">Method details are shared with serious partners under an NDA.</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- ========== المصادر ========== -->
+<section class="sec srcsec" id="sources">
+  <div class="wrap">
+    <details class="more srcs-d">
+      <summary><span class="ar">من أين جاءت الأرقام؟ المصادر</span><span class="en">Where do the numbers come from? Sources</span></summary>
+      <p class="fine"><span class="ar">النتائج: تسجيلات رادار من جامعة دارمشتات التقنية (2024)، وتدرّبت شبكتنا العصبية على 4 مجموعات بيانات عامة أخرى (175 شخصًا). والأسعار من إعلانات البائعين.</span><span class="en">Results: TU Darmstadt radar recordings (2024); our neural network was trained on 4 other public datasets (175 people). Prices: vendor listings.</span></p>
+      <ol class="srcs">
+        <li id="s1"><span class="ar">سترايتس ريسيرش: سوق أجهزة قياس العلامات الحيوية دون لمس، 2025 إلى 2034.</span><span class="en">Straits Research, Non-Contact Vital Signs Detector Market, 2025–2034.</span> <a href="https://straitsresearch.com/report/non-contact-vital-signs-detector-market" target="_blank" rel="noopener">straitsresearch.com</a></li>
+        <li id="s2"><span class="ar">ماركت إنتيلو: سوق أجهزة مراقبة العلامات الحيوية بالرادار، 2025 إلى 2034.</span><span class="en">Market Intelo, Radar-Based Vital Sign Monitor Market, 2025–2034.</span> <a href="https://marketintelo.com/report/radar-based-vital-sign-monitor-market" target="_blank" rel="noopener">marketintelo.com</a></li>
+        <li id="s3"><span class="ar">كوهيرنت ماركت إنسايتس: سوق رادار الرؤية خلف الجدار، 2026 إلى 2033.</span><span class="en">Coherent Market Insights, Through Wall Radar Market, 2026–2033.</span> <a href="https://www.coherentmarketinsights.com/industry-reports/through-wall-radar-market" target="_blank" rel="noopener">coherentmarketinsights.com</a></li>
+        <li id="s4"><span class="ar">ريبورت برايم: سوق رادار الرؤية خلف الجدار، 2025 إلى 2032.</span><span class="en">Report Prime, Through Wall Radar Market, 2025–2032.</span> <a href="https://www.reportprime.com/through-wall-radar-r7409" target="_blank" rel="noopener">reportprime.com</a></li>
+        <li id="s5"><span class="ar">هيلثكير آي تي توداي: الشركة المطوّرة لجهاز XK300 تجمع 10 ملايين دولار، ديسمبر 2021.</span><span class="en">Healthcare IT Today, Xandar Kardian raises $10 million in Series A funding, December 2021.</span> <a href="https://www.healthcareittoday.com/2021/12/17/xandar-kardian-raises-10-million-in-series-a-funding/" target="_blank" rel="noopener">healthcareittoday.com</a></li>
+        <li id="s6"><span class="ar">كين ريسيرش: سوق الرعاية الصحية المنزلية في السعودية حتى 2030.</span><span class="en">Ken Research, Saudi Arabia Home Healthcare Services Market Outlook to 2030.</span> <a href="https://www.kenresearch.com/industry-reports/saudi-arabia-home-healthcare-services-market" target="_blank" rel="noopener">kenresearch.com</a></li>
+        <li id="s7"><span class="ar">الهيئة العامة للصناعات العسكرية: الاستراتيجية.</span><span class="en">General Authority for Military Industries (GAMI), strategy.</span> <a href="https://www.gami.gov.sa/en/strategy" target="_blank" rel="noopener">gami.gov.sa</a></li>
+        <li id="s8"><span class="ar">توم جايد: مراجعة Withings Sleep Analyzer، وسعره 199.95 $ من الشركة و169.95 $ لدى المتاجر.</span><span class="en">Tom’s Guide, Withings Sleep Analyzer review: $199.95 from Withings, $169.95 at retailers.</span> <a href="https://www.tomsguide.com/wellness/sleep-tech/withings-sleep-analyzer-review" target="_blank" rel="noopener">tomsguide.com</a></li>
+        <li id="s9"><span class="ar">متجر آبل: تطبيق Anura Lite، يقيس من فيديو سيلفي مدته 30 ثانية.</span><span class="en">Apple App Store, Anura Lite: measures from a 30-second selfie video.</span> <a href="https://apps.apple.com/app/id1358813934" target="_blank" rel="noopener">apps.apple.com</a></li>
+        <li id="s10"><span class="ar">فيرس بايوتك: إدارة الغذاء والدواء الأمريكية تعتمد جهاز مراقبة المرضى بالرادار XK300، 2021.</span><span class="en">Fierce Biotech, “FDA clears radar-powered, contactless patient monitor from Xandar Kardian”, 2021.</span> <a href="https://www.fiercebiotech.com/medtech/fda-clears-radar-powered-contactless-patient-monitor-from-xandar-kardian" target="_blank" rel="noopener">fiercebiotech.com</a></li>
+        <li id="s11"><span class="ar">ناسا: جهاز FINDER يكشف نبض الضحايا تحت الأنقاض، ومتاح للبيع، 2018.</span><span class="en">NASA Spinoff, FINDER radar detects the heartbeats of trapped victims; units available for sale, 2018.</span> <a href="https://spinoff.nasa.gov/node/10982" target="_blank" rel="noopener">spinoff.nasa.gov</a></li>
+        <li id="s12"><span class="ar">نيو أطلس: جهاز LifeLocator يكشف المحتجزين من تنفّسهم وحركتهم.</span><span class="en">New Atlas, “LifeLocator can detect trapped victims via breathing and motion”.</span> <a href="https://newatlas.com/lifelocator-can-detect-trapped-victims-via-breathing-and-motion/5620/" target="_blank" rel="noopener">newatlas.com</a></li>
+        <li id="s13"><span class="ar">كاسبرسكي: تقنيات ترى خلف الجدران (رادار Range-R)، 2015.</span><span class="en">Kaspersky Daily, “Technologies that see through the walls” (Range-R), 2015.</span> <a href="https://blog.kaspersky.com/watching-through-walls" target="_blank" rel="noopener">kaspersky.com</a></li>
+        <li id="s14"><span class="ar">أديب وزملاؤه، معهد MIT: بيوت ذكية تراقب التنفّس ونبض القلب (Vital-Radio)، مؤتمر CHI، 2015.</span><span class="en">Adib et al., MIT, “Smart Homes that Monitor Breathing and Heart Rate” (Vital-Radio), ACM CHI 2015.</span> <a href="https://doi.org/10.1145/2702123.2702200" target="_blank" rel="noopener">doi.org</a></li>
+        <li id="s15"><span class="ar">إم آي تي تكنولوجي ريفيو: جهاز Emerald لمراقبة التنفّس والنبض والنوم داخل البيوت، 2018.</span><span class="en">MIT Technology Review, on the Emerald device for monitoring breathing, heart rate and sleep at home, 2018.</span> <a href="https://www.technologyreview.com/2018/09/12/140293/dina-katabi-emerald-walls/" target="_blank" rel="noopener">technologyreview.com</a></li>
+        <li id="s16"><span class="ar">شروث وزملاؤه، جامعة دارمشتات التقنية: البيانات التي اختبرنا عليها، مجلة IEEE TBME، 2024.</span><span class="en">Schroth et al., TU Darmstadt: the dataset we tested on, IEEE TBME, 2024.</span> <a href="https://arxiv.org/abs/2305.15795" target="_blank" rel="noopener">arxiv.org</a></li>
+        <li id="s17"><span class="ar">إنفيديا: حاسب Jetson Orin Nano Super، سعر الإطلاق 249 $ في ديسمبر 2024.</span><span class="en">NVIDIA Jetson Orin Nano Super Developer Kit, launch price $249, December 2024.</span> <a href="https://hwbusters.com/news/nvidias-jetson-orin-nano-super-developer-kit-power-affordability-and-ai-innovation-at-249/" target="_blank" rel="noopener">hwbusters.com</a></li>
+        <li id="s18"><span class="ar">رادار البيانات المنشورة (Walabot Developer Pack): آخر سعر معلن 599.95 $، ونفد من المتجر.</span><span class="en">The published data’s radar (Walabot Developer Pack): last listed at $599.95, sold out.</span> <a href="https://walabot.com/products/walabot-developer-pack-new" target="_blank" rel="noopener">walabot.com</a></li>
+        <li id="s19"><span class="ar">مباشر: إطلاق برنامج منح الابتكار السعودي، هيئة تنمية البحث والتطوير والابتكار.</span><span class="en">Mubasher: RDIA and NTDP launch the Saudi Innovation Grants Program.</span> <a href="https://en.sharikatmubasher.com/media-hub/news/21458351/rdia-ntdp-launch-program-to-boost-rd-addressing-national-challenges?lang=en" target="_blank" rel="noopener">sharikatmubasher.com</a></li>
+        <li id="s20"><span class="ar">مباشر: مدينة الملك عبدالعزيز للعلوم والتقنية تطلق برنامجًا لتسريع الشركات التقنية الناشئة، ديسمبر 2025.</span><span class="en">Mubasher: KACST and RDI launch a deep-tech startup programme, December 2025.</span> <a href="https://en.sharikatmubasher.com/media-hub/news/21521026/kacst-rdi-launch-new-program-to-strengthen-saudi-arabias-innovation-pipeline?lang=en" target="_blank" rel="noopener">sharikatmubasher.com</a></li>
+        <li id="s21"><span class="ar">هيئة الاتصالات والفضاء والتقنية: المواصفة RI085 لأجهزة الموجات فائقة العرض.</span><span class="en">Communications, Space &amp; Technology Commission, specification RI085 for ultra-wideband devices.</span> <a href="https://web.archive.org/web/20250508213731/https://www.cst.gov.sa/ar/RulesandSystems/RegulatoryDocuments/EquipmentApproval/Technical_Specification/RI085_UWB.pdf" target="_blank" rel="noopener">web.archive.org</a></li>
+        <li id="s22"><span class="ar">المعهد الوطني للعدالة الأمريكي (NIJ): مسح سوق أجهزة الاستشعار خلف الجدران لجهات إنفاذ القانون، 2012؛ وإعلانات البائعين.</span><span class="en">US National Institute of Justice (NIJ), market survey of through-the-wall sensors for law enforcement, 2012; vendor listings.</span></li>
+      </ol>
+    </details>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <a class="brand" href="#hero"><span class="lg"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h4l2.5-6 4 12 3-9 2 3H22"/></svg></span><b><span class="ar">نبض</span><span class="en">NABD</span></b><small><span class="ar">NABD</span><span class="en">نبض</span></small></a>
+    <p><span class="ar">فيصل أنور بالعبيد · 2026</span><span class="en">Faesal Anwar Balobaed · 2026</span></p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status"></div>
+<div class="vmodal" id="vmodal" hidden>
+  <div class="vbox" role="dialog" aria-modal="true" aria-label="الفكرة في 40 ثانية · The idea in 40 seconds">
+    <video id="vplayer" playsinline controls preload="none" poster="assets/nabd-40.jpg"><source src="assets/nabd-40.mp4" type="video/mp4"></video>
+    <button class="vclose" type="button" aria-label="إغلاق · Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
 </div>
-<script>
-(function () {
-  var html = document.documentElement, body = document.body;
-  function set(lang) {
-    body.classList.toggle("en", lang === "en");
-    html.lang = lang; html.dir = lang === "en" ? "ltr" : "rtl"; body.dir = html.dir;
-    try { localStorage.setItem("nabd-lang", lang); } catch (e) {}
-  }
-  var saved = null;
-  try { saved = localStorage.getItem("nabd-lang"); } catch (e) {}
-  set(saved === "en" ? "en" : "ar");
-  document.getElementById("lang").addEventListener("click", function () { set(body.classList.contains("en") ? "ar" : "en"); });
-})();
-</script>
+<script src="assets/data.js" defer></script>
+<script src="assets/nabd.js" defer></script>
 </body>
 </html>

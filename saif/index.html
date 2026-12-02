@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>نبض · NABD</title>
+<meta name="description" content="نبض: رادار ذكي يقيس تنفّس كل شخص ونبض قلبه من بعيد، عبر الأبواب والحواجز. NABD: a smart radar that reads each person's breathing and heart rate through barriers.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%232F8F7B'/%3E%3Cpath d='M3 12h4l2.5-6 4 12 3-9 2 3H21' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#061B19;--card:#0F3632;--line:rgba(127,227,201,.16);--teal:#42D3B3;--amber:#F2C14E;--text:#ECF7F3;--muted:#9FBFB6}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased;
+  min-height:100vh;min-height:100svh;background:var(--bg) radial-gradient(120% 70% at 70% 0%,#124A44 0%,var(--bg) 62%) no-repeat}
+body:not(.en) .en, body.en .ar{display:none!important}
+.wrap{width:min(560px,100% - 32px);margin-inline:auto}
+.bar{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.04em}
+.brand i{width:34px;height:34px;border-radius:10px;background:#2F8F7B;display:grid;place-items:center}
+.lang{font:inherit;font-weight:600;font-size:14px;color:var(--text);background:transparent;border:1px solid var(--line);
+  border-radius:999px;padding:6px 16px;cursor:pointer}
+.lang:hover{border-color:var(--teal)}
+.kicker{display:inline-block;font-size:13px;font-weight:600;letter-spacing:.08em;color:var(--teal);border:1px solid var(--line);
+  border-radius:999px;padding:4px 14px;margin-top:18px}
+h1{font-size:clamp(60px,17vw,96px);line-height:1;font-weight:700;margin-top:14px}
+h1 small{display:block;font-size:.22em;letter-spacing:.32em;color:var(--teal);margin-top:10px;font-weight:600}
+.ecg{display:block;width:150px;height:34px;margin:14px 0 6px}
+.ecg path{stroke-dasharray:300;stroke-dashoffset:300;animation:ecg 3.2s linear infinite}
+@keyframes ecg{to{stroke-dashoffset:0}}
+.sub{color:var(--muted);font-size:17px;max-width:30em}
+.boxes{display:grid;gap:14px;margin:28px 0 30px}
+.box{display:grid;grid-template-columns:52px 1fr 20px;gap:16px;align-items:center;text-decoration:none;color:inherit;
+  background:linear-gradient(180deg,var(--card),#0B2B28);border:1px solid var(--line);border-radius:20px;padding:18px;
+  transition:border-color .2s,transform .2s}
+.box:hover,.box:focus-visible{border-color:var(--teal);transform:translateY(-2px);outline:none}
+.box.first{border-color:rgba(66,211,179,.55)}
+.ic{width:52px;height:52px;border-radius:14px;background:rgba(66,211,179,.12);display:grid;place-items:center}
+.ic svg{width:28px;height:28px}
+.box b{display:block;font-size:20px;line-height:1.3}
+.box span.d{display:block;color:var(--muted);font-size:15px;margin-top:2px}
+.go{color:var(--muted)}
+body:not(.en) .go{transform:scaleX(-1)}
+.vid{margin:26px 0 0}.vid video{display:block;width:100%;aspect-ratio:16/9;border-radius:18px;border:1px solid var(--line);background:#000}.vid figcaption{color:var(--muted);font-size:14px;margin-top:8px;text-align:center}
+footer{color:var(--muted);font-size:14px;text-align:center;padding:10px 0 34px}
+@media (prefers-reduced-motion:reduce){.ecg path{animation:none;stroke-dashoffset:0}.box{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="bar">
+    <div class="brand"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h4l2.5-6 4 12 3-9 2 3H22"/></svg></i>
+      <span class="ar">نبض · NABD</span><span class="en">NABD · نبض</span></div>
+    <button class="lang" id="lang" type="button"><span class="ar">English</span><span class="en">عربي</span></button>
+  </div>
+
+  <span class="kicker"><span class="ar">مسابقة سيف 2026</span><span class="en">SAIF 2026</span></span>
+  <h1><span class="ar">نبض</span><span class="en">NABD</span><small><span class="ar">NABD</span><span class="en">نبض</span></small></h1>
+  <svg class="ecg" viewBox="0 0 150 34" aria-hidden="true"><path d="M2 20h36l8-16 12 28 9-22 7 10h74" fill="none" stroke="#F2C14E" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <p class="sub"><span class="ar">رادار ذكي يقيس تنفّس كل شخص ونبض قلبه من بعيد، عبر الأبواب والحواجز، بدون لمس ولا كاميرا.</span>
+    <span class="en">A smart radar that reads each person's breathing and heart rate from a distance, through doors and barriers, with no touch and no camera.</span></p>
+
+  <figure class="vid">
+    <video controls playsinline preload="none" poster="nabd-video-cover.jpg" src="nabd-video.mp4"></video>
+    <figcaption><span class="ar">المقطع التعريفي · 100 ثانية</span><span class="en">Intro video · 100 s</span></figcaption>
+  </figure>
+  <nav class="boxes">
+    <a class="box first" href="project/index.html">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#42D3B3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h4l2.5-6 4 12 3-9 2 3H22"/></svg></span>
+      <span><b><span class="ar">صفحة المشروع</span><span class="en">The project</span></b>
+        <span class="d"><span class="ar">تعرّف على نبض وكيف يشتغل</span><span class="en">Meet NABD and how it works</span></span></span>
+      <svg class="go" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></a>
+    <a class="box" href="project/plan.html">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#42D3B3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20l5-6 4 3 8-10"/><path d="M15 7h5v5"/></svg></span>
+      <span><b><span class="ar">الخطة ودراسة الجدوى</span><span class="en">Plan &amp; feasibility</span></b>
+        <span class="d"><span class="ar">وش بعد المسابقة، والسوق، والتكلفة</span><span class="en">What's next, the market and the cost</span></span></span>
+      <svg class="go" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></a>
+    <a class="box" href="references/index.html">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#42D3B3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
+      <span><b><span class="ar">المراجع العلمية</span><span class="en">Scientific references</span></b>
+        <span class="d"><span class="ar">الأبحاث والبيانات اللي اعتمدنا عليها</span><span class="en">The research and data we built on</span></span></span>
+      <svg class="go" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></a>
+  </nav>
+
+  <footer><span class="ar">نبض · مسابقة سيف 2026 · فيصل أنور بالعبيد</span><span class="en">NABD · SAIF 2026 · Faesal Anwar Balobaed</span></footer>
+</div>
+<script>
+(function () {
+  var html = document.documentElement, body = document.body;
+  function set(lang) {
+    body.classList.toggle("en", lang === "en");
+    html.lang = lang; html.dir = lang === "en" ? "ltr" : "rtl"; body.dir = html.dir;
+    try { localStorage.setItem("nabd-lang", lang); } catch (e) {}
+  }
+  var saved = null;
+  try { saved = localStorage.getItem("nabd-lang"); } catch (e) {}
+  set(saved === "en" ? "en" : "ar");
+  document.getElementById("lang").addEventListener("click", function () { set(body.classList.contains("en") ? "ar" : "en"); });
+})();
+</script>
+</body>
+</html>
